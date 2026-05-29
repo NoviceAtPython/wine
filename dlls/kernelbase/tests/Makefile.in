@@ -7,4 +7,5 @@ SOURCES = \
 	process.c \
 	rsrc.rc \
 	security.c \
-	sync.c
+	sync.c \
+	sysinfo.c

@@ -639,6 +639,14 @@ HRESULT WINAPI GetAcceptLanguagesW(WCHAR *langbuf, DWORD *buflen)
 
 HRESULT WINAPI GetIntegratedDisplaySize( double *sz_inches )
 {
-    FIXME( "%p stub.\n", sz_inches );
-    return E_NOTIMPL;
+    TRACE( "%p\n", sz_inches );
+
+    if (!sz_inches)
+        return E_INVALIDARG;
+
+    /* There is no portable way to obtain the physical size of a built-in
+     * display panel: headless, desktop and virtualised hosts have no
+     * integrated panel to measure.  Report that the information is not
+     * available rather than inventing a value. */
+    return HRESULT_FROM_WIN32( ERROR_NOT_SUPPORTED );
 }
